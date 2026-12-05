@@ -6,10 +6,15 @@
 // Vui lòng khi chia sẽ hoặc lấy về, làm ơn để nguồn giúp mình. Mình cảm ơn
 // ============================================================
 
-var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
-var obj = JSON.parse($response.body);
+var ua = ($request.headers["User-Agent"] || $request.headers["user-agent"] || "").toLowerCase();
+var obj = {};
+try {
+  obj = JSON.parse($response.body || "{}");
+} catch (e) {
+  obj = {};
+}
 
-if (ua.includes("Locket")) {
+if (ua.includes("locket") || ua.includes("firebase")) {
   obj.Attention = "Chúc mừng bạn! Vui lòng không sử dụng chúng dưới mục đích thương mại!";
   obj.entries = obj.entries || {};
 
@@ -154,18 +159,48 @@ if (ua.includes("Locket")) {
       custom_filters: [
         {
           id: "ptb_game_4",
+          filter_id: "ptb_game_4",
           name: "Game Night",
+          title: { en: "Game Night", vn: "Game Night" },
           icon_url: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png",
-          photo_count: 4
+          thumbnail_url: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png",
+          photo_count: 4,
+          capture_count: 4
         },
         {
           id: "ptb_snoopy_2",
+          filter_id: "ptb_snoopy_2",
           name: "Snoopy Lãng Mạn",
+          title: { en: "Snoopy Lãng Mạn", vn: "Snoopy Lãng Mạn" },
           icon_url: "https://cdn.upanhlaylink.com/i/aza54vjy.png",
-          photo_count: 2
+          thumbnail_url: "https://cdn.upanhlaylink.com/i/aza54vjy.png",
+          photo_count: 2,
+          capture_count: 2
         }
       ]
     }),
+    custom_filters: JSON.stringify([
+      {
+        id: "ptb_game_4",
+        filter_id: "ptb_game_4",
+        name: "Game Night",
+        title: { en: "Game Night", vn: "Game Night" },
+        icon_url: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png",
+        thumbnail_url: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png",
+        photo_count: 4,
+        capture_count: 4
+      },
+      {
+        id: "ptb_snoopy_2",
+        filter_id: "ptb_snoopy_2",
+        name: "Snoopy Lãng Mạn",
+        title: { en: "Snoopy Lãng Mạn", vn: "Snoopy Lãng Mạn" },
+        icon_url: "https://cdn.upanhlaylink.com/i/aza54vjy.png",
+        thumbnail_url: "https://cdn.upanhlaylink.com/i/aza54vjy.png",
+        photo_count: 2,
+        capture_count: 2
+      }
+    ]),
     camera_roll_preview_enabled: "true",
     camera_roll_video_enabled: "true",
     camera_roll_video_upload_enabled: "true",
