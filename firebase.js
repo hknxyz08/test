@@ -142,29 +142,15 @@ if (ua.includes("Locket")) {
       open_sheet_immediately: true,
       sheet_filters: [
         {
-          title: { en: "PhotoBooth 4 ảnh 📸", vn: "PhotoBooth 4 ảnh 📸" },
-          filter_ids: ["ptb_game_4"]
+          title: { en: "PhotoBooth 4 ảnh 📸" },
+          filter_ids: ["wedding"]
         },
         {
-          title: { en: "Hai Đứa Một Khung 💕", vn: "Hai Đứa Một Khung 💕" },
-          filter_ids: ["ptb_snoopy_2"]
+          title: { en: "Hai Đứa Một Khung 💕" },
+          filter_ids: ["love_bug"]
         }
       ],
-      picker_filters: ["ptb_game_4", "ptb_snoopy_2"],
-      custom_filters: [
-        {
-          id: "ptb_game_4",
-          name: "Game Night",
-          icon_url: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png",
-          photo_count: 4
-        },
-        {
-          id: "ptb_snoopy_2",
-          name: "Snoopy Lãng Mạn",
-          icon_url: "https://cdn.upanhlaylink.com/i/aza54vjy.png",
-          photo_count: 2
-        }
-      ]
+      picker_filters: ["wedding", "love_bug"]
     }),
     camera_roll_preview_enabled: "true",
     camera_roll_video_enabled: "true",
