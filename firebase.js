@@ -141,21 +141,29 @@ if (ua.includes("Locket")) {
       sheet_enabled: true,
       open_sheet_immediately: true,
       sheet_filters: [
-        { title: { en: "Goofy" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows"] },
-        { title: { en: "Looks" }, filter_ids: ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces", "bye_brows"] },
-        { title: { en: "Celebrate" }, filter_ids: ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"] },
-        { title: { en: "Cute" }, filter_ids: ["cutesy", "sticker_face", "flower_crown", "love_bug"] },
-        { title: { en: "Costumes" }, filter_ids: ["wedding", "cowboy_cowgirl", "giraffe", "clown"] },
-        { title: { en: "Holidays" }, filter_ids: ["easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"] }
+        {
+          title: { en: "PhotoBooth 4 ảnh 📸", vn: "PhotoBooth 4 ảnh 📸" },
+          filter_ids: ["ptb_game_4"]
+        },
+        {
+          title: { en: "Hai Đứa Một Khung 💕", vn: "Hai Đứa Một Khung 💕" },
+          filter_ids: ["ptb_snoopy_2"]
+        }
       ],
-      picker_filters: [
-        "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
-        "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns",
-        "tatted", "mohawk", "braces", "slimed", "princess",
-        "disco_lights", "cash_money", "happy_birthday", "cutesy", "sticker_face",
-        "flower_crown", "love_bug", "wedding", "cowboy_cowgirl", "giraffe",
-        "clown", "easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun",
-        "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"
+      picker_filters: ["ptb_game_4", "ptb_snoopy_2"],
+      custom_filters: [
+        {
+          id: "ptb_game_4",
+          name: "Game Night",
+          icon_url: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png",
+          photo_count: 4
+        },
+        {
+          id: "ptb_snoopy_2",
+          name: "Snoopy Lãng Mạn",
+          icon_url: "https://cdn.upanhlaylink.com/i/aza54vjy.png",
+          photo_count: 2
+        }
       ]
     }),
     camera_roll_preview_enabled: "true",
