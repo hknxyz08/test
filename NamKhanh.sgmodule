@@ -1,5 +1,5 @@
-#!name=Locket VIP & YouTube Premium
-#!desc=Bản tự host và tối ưu mã nguồn bởi Hoàng Khánh Nam.
+#!name=Locket VIP & PhotoBooth
+#!desc=Bản tự host PhotoBooth bởi Hoàng Khánh Nam.
 #!author=Hoàng Khánh Nam
 #!url=https://raw.githubusercontent.com/hknxyz08/test/main/NamKhanh.sgmodule
 
@@ -8,18 +8,15 @@ AND,((DOMAIN,api.locketcamera.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
+[URL Rewrite]
+^https:\/\/api\.locketcamera\.com\/generateFilteredImage 'https://locket.hoangkhanhnam.id.vn/generateFilteredImage' 307
+
 [Script]
-# 1. Xóa Cache
 deleteHeader = type=http-request, pattern=^https:\/\/(api\.revenuecat\.com|firebaseremoteconfig\.googleapis\.com)\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/header.js, timeout=60
-
-# 2. Hack Locket Gold
-revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers)\/[^\/]+$, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/locket.js, requires-body=1, max-size=0, timeout=60
-
-# 3. Mở khóa Firebase & Cấu hình Khung
-locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/firebase.js, requires-body=1, max-size=0, timeout=60
-
-# 4. Chặn quảng cáo YouTube Premium
-youtube_ad = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/youtube.js, requires-body=1, max-size=0, timeout=60
+revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers)\/[^\/]+$, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/locket.js, requires-body=true, max-size=-1, timeout=60
+locket_rc = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/firebase.js, requires-body=true, max-size=-1, timeout=60
+locket_filters = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateFilteredImage(?:\?.*)?$, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/photobooth.js, requires-body=true, max-size=-1, timeout=120
+youtube_ad = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/youtube.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
-hostname = %APPEND% api.revenuecat.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, youtubei.googleapis.com, *.googlevideo.com, -redirector*.googlevideo.com
+hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, api.revenuecat.com, youtubei.googleapis.com, *.googlevideo.com, -redirector*.googlevideo.com
