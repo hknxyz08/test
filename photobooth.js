@@ -1,9 +1,4 @@
 var KEY = "pb_namkhanh_last";
-var MULTI = {
-  ptb_game_4: 4,
-  ptb_snoopy_2: 2
-};
-var RESET_MS = 120000;
 
 function b64url(raw) {
   var C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -28,15 +23,7 @@ if (typeof $response === "undefined") {
   var id = String(d.filter_id || "");
   var val = "";
   if (/^ptb_[A-Za-z0-9_]+$/.test(id) && d.image_url) {
-    var list = [d.image_url];
-    var n = MULTI[id] || 0;
-    if (n > 1) {
-      var prev = null;
-      try { prev = JSON.parse($persistentStore.read("pb_multi_" + id) || "null"); } catch (e) { prev = null; }
-      list = (prev && prev.u && prev.u.length < n && Date.now() - prev.t < RESET_MS) ? prev.u.concat([d.image_url]) : [d.image_url];
-      try { $persistentStore.write(JSON.stringify({ t: Date.now(), u: list }), "pb_multi_" + id); } catch (e) {}
-    }
-    val = JSON.stringify({ t: Date.now(), u: list, f: id });
+    val = JSON.stringify({ t: Date.now(), u: [d.image_url], f: id });
   }
   try { $persistentStore.write(val, KEY); } catch (e) {}
   $done({});
@@ -45,9 +32,7 @@ if (typeof $response === "undefined") {
   try { saved = $persistentStore.read(KEY) || ""; } catch (e) {}
   var p = null;
   try { p = saved ? JSON.parse(saved) : null; } catch (e) { p = null; }
-  if (!p || Date.now() - p.t > RESET_MS) {
-    $done({});
-  } else if (!Array.isArray(p.u) || p.u.length < (MULTI[p.f] || 1)) {
+  if (!p || Date.now() - p.t > 120000 || !Array.isArray(p.u) || p.u.length === 0) {
     $done({});
   } else {
     try { $persistentStore.write("", KEY); } catch (e) {}
@@ -56,6 +41,7 @@ if (typeof $response === "undefined") {
     var url = "https://api.locketcamera.com/media/" + name + "?k=" + k;
     var o = { outputUrl: url, output_url: url, url: url };
     var res = { result: { status: 200, data: o, outputUrl: url, output_url: url, url: url } };
+    try { $notification.post("PhotoBooth NamKhanh", p.f, "Đang gửi sang server..."); } catch (e) {}
     $done({ body: JSON.stringify(res) });
   }
 }
