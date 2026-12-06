@@ -9,13 +9,14 @@ AND,((DOMAIN,us-central1-locket-4252a.cloudfunctions.net),(PROTOCOL,UDP),(DEST-P
 AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
 
 [URL Rewrite]
-^https:\/\/api\.locketcamera\.com\/generateFilteredImage 'https://locket.hoangkhanhnam.id.vn/generateFilteredImage' 307
+^https:\/\/api\.locketcamera\.com\/media\/pb_[0-9]{10}_[0-9a-f]{16}\.jpg\?k=([^&]*).*$ https://locket.hoangkhanhnam.id.vn/compose?k=$1 302
 
 [Script]
 locket_revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/hknxyz08/test/main/locket.js, requires-body=true, max-size=-1, timeout=60
 locket_delete_header = type=http-request, pattern=^https:\/\/(api\.revenuecat\.com|firebaseremoteconfig\.googleapis\.com)\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/header.js, timeout=60
 locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/firebase.js, requires-body=true, max-size=-1, timeout=60
-locket_filters = type=http-request, pattern=^https:\/\/(api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/(?:[^?#]*\/)?generateFilteredImage(?:\?.*)?$, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/photobooth.js, requires-body=true, max-size=-1, timeout=120
+pb_own_req = type=http-request, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/photobooth.js, requires-body=1, max-size=0, timeout=60
+pb_own_res = type=http-response, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/photobooth.js, requires-body=1, max-size=0, timeout=60
 youtube_ad = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/youtube.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
