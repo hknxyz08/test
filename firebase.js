@@ -659,5 +659,46 @@ if (ua.includes("Locket")) {
     ])
   });
 }
+// ===== NẠP 2 KHUNG PHOTOBOOTH RIÊNG (CHUẨN remote_filters) =====
+  try {
+    if (obj.state !== "UPDATE") obj.state = "UPDATE";
+    obj.entries.camera_filter_fetch_cache_max_age_seconds = "0";
+    var cfgM = JSON.parse(obj.entries.camera_filter_config || "{}");
+    cfgM.remote_filters = cfgM.remote_filters || [];
+    cfgM.picker_filters = cfgM.picker_filters || [];
+    cfgM.sheet_filters = cfgM.sheet_filters || [];
+
+    var MY_FRAMES = [
+      { id: "ptb_game_4", vi: "Game Night", en: "Game Night", img: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png", c1: "#FF6FA5", c2: "#FFD1E3" },
+      { id: "ptb_snoopy_2", vi: "Snoopy Lãng Mạn", en: "Snoopy", img: "https://cdn.upanhlaylink.com/i/aza54vjy.png", c1: "#82B9DC", c2: "#DDEFFC" }
+    ];
+
+    MY_FRAMES.forEach(function (m) {
+      var entry = {
+        uid: m.id, id: m.id, name: m.vi, title: { en: m.en, vi: m.vi },
+        category: "PhotoBooth", prompt: m.en, style: "cutout", overlay: true,
+        imageUrl: m.img, iconUrl: m.img, overlayImageUrl: m.img, overlayImageURL: m.img,
+        tintColor: m.c2, colors: [m.c1, m.c2], captureButtonColors: [m.c1, m.c2],
+        icon: { url: m.img, iconUrl: m.img, remoteImage: m.img, sfSymbol: "heart.fill", symbol: "heart.fill", emoji: "" },
+        outputUrl: null, badge: "NEW", is_ai: false,
+        filterType: "cutout", type: "normal", filter_type: "normal",
+        is_photobooth: false, photobooth_template_id: null, productUrl: null,
+        textColor: "#FFFFFF", referenceImages: [], scale: 100, offset_x: 0, offset_y: 0
+      };
+      cfgM.remote_filters = cfgM.remote_filters.filter(function (f) { return f.uid !== m.id; });
+      cfgM.remote_filters.push(entry);
+      if (cfgM.picker_filters.indexOf(m.id) < 0) cfgM.picker_filters.unshift(m.id);
+    });
+
+    var myGroups = [
+      { id: "group_pb_4", title: { en: "PhotoBooth 4 ảnh 📸", vi: "PhotoBooth 4 ảnh 📸" }, filter_ids: ["ptb_game_4"], filterIds: ["ptb_game_4"] },
+      { id: "group_pb_2", title: { en: "Hai Đứa Một Khung 💕", vi: "Hai Đứa Một Khung 💕" }, filter_ids: ["ptb_snoopy_2"], filterIds: ["ptb_snoopy_2"] }
+    ];
+    cfgM.sheet_filters = myGroups.concat(cfgM.sheet_filters.filter(function (g) {
+      return g && g.id !== "group_pb_4" && g.id !== "group_pb_2";
+    }));
+    obj.entries.camera_filter_config = JSON.stringify(cfgM);
+  } catch (e) {}
+
 
 $done({ body: JSON.stringify(obj) });
