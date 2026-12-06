@@ -14,11 +14,12 @@ AND,((DOMAIN,firebaseremoteconfig.googleapis.com),(PROTOCOL,UDP),(DEST-PORT,443)
 [Script]
 locket_revenuecat = type=http-response, pattern=^https:\/\/api\.revenuecat\.com\/.+\/(receipts|subscribers), script-path=https://raw.githubusercontent.com/hknxyz08/test/main/locket.js, requires-body=true, max-size=-1, timeout=60
 locket_delete_header = type=http-request, pattern=^https:\/\/(api\.revenuecat\.com|firebaseremoteconfig\.googleapis\.com)\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/header.js, timeout=60
-locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/firebase.js, requires-body=true, max-size=-1, timeout=60
+locket_rc_us = type=http-request, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/rc_us.js, requires-body=1, max-size=0, timeout=10
+locket_unlocked = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/.+, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/firebase.js, requires-body=true, max-size=-1, timeout=60
 pb_own_req = type=http-request, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/photobooth.js, requires-body=1, max-size=0, timeout=60
 pb_own_res = type=http-response, pattern=^https:\/\/(?:api\.locketcamera\.com|us-central1-locket-4252a\.cloudfunctions\.net)\/generateFilteredImage, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/photobooth.js, requires-body=1, max-size=0, timeout=60
 youtube_ad = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player, script-path=https://raw.githubusercontent.com/hknxyz08/test/main/youtube.js, requires-body=true, max-size=-1, timeout=60
 
 [MITM]
 enable = true
-hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, api.revenuecat.com, youtubei.googleapis.com, *.googlevideo.com, -redirector*.googlevideo.com
+hostname = %APPEND% api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, firebaseremoteconfig.googleapis.com, firebasestorage.googleapis.com, api.revenuecat.com, youtubei.googleapis.com, *.googlevideo.com, -redirector*.googlevideo.com
