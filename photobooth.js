@@ -1,9 +1,17 @@
-var KEY = "pb_namkhanh_last";
+var KEY_LAST = "pb_namkhanh_last";
+var KEY_SESSION = "pb_namkhanh_session";
 var MULTI = {
   ptb_game_4: 4,
-  ptb_snoopy_2: 2
+  ptb_len_4: 4,
+  ptb_coast_4: 4,
+  ptb_snoopy_2: 2,
+  ptb_snoopy_ren_2: 2,
+  ptb_coast_tulip_2: 2,
+  ptb_hoa_do_2: 2,
+  ptb_kodak_1: 1,
+  ptb_rain_1: 1
 };
-var RESET_MS = 180000; // Tự làm mới vòng chụp nếu nghỉ quá 3 phút
+var RESET_MS = 180000;
 
 function b64url(raw) {
   var C = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -26,25 +34,33 @@ if (typeof $response === "undefined") {
   try { body = JSON.parse($request.body || "{}"); } catch (e) { body = {}; }
   var d = body.data || {};
   var id = String(d.filter_id || "");
-  var val = "";
-  if (/^ptb_[A-Za-z0-9_]+$/.test(id) && d.image_url) {
+
+  var session = null;
+  try { session = JSON.parse($persistentStore.read(KEY_SESSION) || "null"); } catch (e) { session = null; }
+  var isSessionAlive = session && Array.isArray(session.u) && (Date.now() - session.t < RESET_MS);
+
+  var activeFrame = /^(?:ptb_|cmt_)[A-Za-z0-9_]+$/.test(id) ? id : (isSessionAlive ? session.f : "");
+
+  if (activeFrame && d.image_url) {
+    var target = MULTI[activeFrame] || 1;
     var list = [d.image_url];
-    var n = MULTI[id] || 1;
-    if (n > 1) {
-      var prev = null;
-      try { prev = JSON.parse($persistentStore.read("pb_multi_" + id) || "null"); } catch (e) { prev = null; }
-      list = (prev && Array.isArray(prev.u) && prev.u.length < n && Date.now() - prev.t < RESET_MS)
-        ? prev.u.concat([d.image_url])
-        : [d.image_url];
-      try { $persistentStore.write(JSON.stringify({ t: Date.now(), u: list }), "pb_multi_" + id); } catch (e) {}
+
+    if (isSessionAlive && session.f === activeFrame && session.u.length < target) {
+      list = session.u.concat([d.image_url]);
     }
-    val = JSON.stringify({ t: Date.now(), u: list, f: id });
+
+    var stateObj = { t: Date.now(), u: list, f: activeFrame };
+    try {
+      $persistentStore.write(JSON.stringify(stateObj), KEY_SESSION);
+      $persistentStore.write(JSON.stringify(stateObj), KEY_LAST);
+    } catch (e) {}
+  } else {
+    try { $persistentStore.write("", KEY_LAST); } catch (e) {}
   }
-  try { $persistentStore.write(val, KEY); } catch (e) {}
   $done({});
 } else {
   var saved = "";
-  try { saved = $persistentStore.read(KEY) || ""; } catch (e) {}
+  try { saved = $persistentStore.read(KEY_LAST) || ""; } catch (e) {}
   var p = null;
   try { p = saved ? JSON.parse(saved) : null; } catch (e) { p = null; }
 
@@ -53,9 +69,9 @@ if (typeof $response === "undefined") {
   } else {
     var target = MULTI[p.f] || 1;
     try {
-      $persistentStore.write("", KEY);
+      $persistentStore.write("", KEY_LAST);
       if (p.u.length >= target) {
-        $persistentStore.write("", "pb_multi_" + p.f);
+        $persistentStore.write("", KEY_SESSION);
       }
     } catch (e) {}
 
@@ -69,10 +85,10 @@ if (typeof $response === "undefined") {
       if (p.u.length < target) {
         $notification.post(
           "PhotoBooth (" + p.u.length + "/" + target + ")",
-          "Bấm dấu X để chụp tiếp tấm " + (p.u.length + 1) + "/" + target + ".",
+          "Đã ghép tấm " + p.u.length + ". Bấm X rồi chọn lại khung chụp tiếp tấm " + (p.u.length + 1) + "/" + target + "!",
           ""
         );
-      } else {
+      } else if (target > 1) {
         $notification.post(
           "PhotoBooth (" + target + "/" + target + ")",
           "Đã đủ " + target + " tấm! Bấm gửi ngay.",
