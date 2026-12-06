@@ -1,3 +1,8 @@
+// ============================================================
+// Locket Gold & PhotoBooth Remote Config
+// By KhanhNam (@usergamvuyy3m2)
+// ============================================================
+
 var ua = $request.headers["User-Agent"] || $request.headers["user-agent"] || "";
 var obj = null;
 try { obj = JSON.parse($response.body || "{}"); } catch (e) { obj = null; }
@@ -10,7 +15,7 @@ if (obj === null || typeof obj !== "object") {
     obj.entries = obj.entries || {};
     if (obj.state !== "UPDATE") { obj.state = "UPDATE"; }
 
-    // 1. Gold, Feature Gates & Paywall
+    // 1. Gold, Feature Gates, Paywall & Giới thiệu KhanhNam
     Object.assign(obj.entries, {
       feature_gates: JSON.stringify({
         app_icon_picker: "enabled",
@@ -43,9 +48,28 @@ if (obj === null || typeof obj !== "object") {
         interval: 2592000,
         profile_banner: true
       }),
+      feature_discovery_popup_config: JSON.stringify({
+        tag: "LOCKET GOLD ALL FEATURES",
+        tag_gradient: true,
+        tag_style: "gold_gradient",
+        title: "Lên LocketGold Rồi Đó 😎",
+        feature_set: [
+          {
+            title: "Tiktok @usergamvuyy3m2 ",
+            body: "LocketGold By KhanhNam💛",
+            imageURL: "https://cdn.upanhlaylink.com/i/LhvCl5GW.png"
+          }
+        ],
+        primary_button_title: "Xong rồi nhé!",
+        campaign: "locket_gold_welcome_v3",
+        start_at: "2008-01-24T00:00:00",
+        end_at: "2099-12-31T23:59:59",
+        use_local_time_zone: true
+      }),
       android_subscribe_gold_button_enabled: "false",
       profile_badge_visible: "true",
-      lunar_new_year_app_icon_enabled: "true"
+      lunar_new_year_app_icon_enabled: "true",
+      settings_tiktok_url: "https://tiktok.com/@usergamvuyy3m2"
     });
 
     // 2. Chặn quảng cáo & Sentry
@@ -387,7 +411,7 @@ if (obj === null || typeof obj !== "object") {
       onboarding_contact_permission_step: "true"
     });
 
-    // 7. Full 13 nhóm Captions (tất cả hiệu ứng tuyết rơi, kính mờ, meme, gen Z... của Two1710)
+    // 7. Full 13 nhóm Captions
     Object.assign(obj.entries, {
       overlay_navigator_enabled: "true",
       overlays_v2_config: JSON.stringify({ suggestions_enabled: true }),
@@ -925,7 +949,7 @@ if (obj === null || typeof obj !== "object") {
         { id: "ptb_kodak_1", group: "1", vi: "Kodak Mix Tape", en: "Kodak Mix Tape", img: "https://cdn.upanhlaylink.com/i/MV55wUOQ.png", c1: "#2A2A2A", c2: "#D8CBB8" },
         { id: "ptb_rain_1", group: "1", vi: "Rain", en: "Rain", img: "https://cdn.upanhlaylink.com/i/4wtpsnuh.png", c1: "#1E293B", c2: "#94A3B8" },
 
-        // Nhóm Cư Dân Mạng Nói Gì (từ Two1710)
+        // Nhóm Cư Dân Mạng Nói Gì
         { id: "cmt_siuu", group: "cmt", vi: "Siuu", en: "Siuu", img: CMT_BASE + "/cmt_siuu.png?v=6", c1: "#3C9D8F", c2: "#BCE6DB" },
         { id: "cmt_phai_luon_tu_te", group: "cmt", vi: "Phải Luôn Tử Tế", en: "Always Be Kind", img: CMT_BASE + "/cmt_phai_luon_tu_te.png?v=6", c1: "#222222", c2: "#555555" },
         { id: "cmt_chi_can_mot_vet_xuoc", group: "cmt", vi: "Chỉ Cần Một Vết Xước", en: "Just One Scratch", img: CMT_BASE + "/cmt_chi_can_mot_vet_xuoc.png?v=6", c1: "#111827", c2: "#4B5563" },
