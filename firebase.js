@@ -930,22 +930,35 @@ if (obj === null || typeof obj !== "object") {
       obj.entries.camera = JSON.stringify(cam);
     } catch (e) {}
 
-    // 9. Nạp 9 khung tự thiết kế (4 ảnh, 2 ảnh, 1 ảnh) + 13 khung Cư Dân Mạng Nói Gì
+    // 9. Nạp 22 khung tự thiết kế (4 ảnh, 2 ảnh, 1 ảnh) + 13 khung Cư Dân Mạng Nói Gì
     try {
       var CMT_BASE = "https://raw.githubusercontent.com/camt39/LocketGold/main/images";
       var MY_FRAMES = [
-        // Nhóm 4 ảnh
+        // Nhóm 4 ảnh (12 khung)
+        { id: "ptb_ll_2210_4", group: "4", vi: "LL Photobooth", en: "LL Photobooth", img: "https://cdn.upanhlaylink.com/i/obrlqB3Y.png", c1: "#555555", c2: "#D8D8D8" },
+        { id: "ptb_genic_4", group: "4", vi: "GENIC Marble", en: "GENIC Marble", img: "https://cdn.upanhlaylink.com/i/wW4QArVX.png", c1: "#1F1F1F", c2: "#B0B0B0" },
+        { id: "ptb_neo_photo_4", group: "4", vi: "NEO PHOTO", en: "NEO PHOTO", img: "https://cdn.upanhlaylink.com/i/G4qY7k2y.png", c1: "#111111", c2: "#666666" },
+        { id: "ptb_memory_shop_4", group: "4", vi: "Memory Shop", en: "Memory Shop", img: "https://cdn.upanhlaylink.com/i/mhwiWY9Z.png", c1: "#1A1A1A", c2: "#A3A3A3" },
+        { id: "ptb_camera_rec_4", group: "4", vi: "Camera REC", en: "Camera REC", img: "https://cdn.upanhlaylink.com/i/ESNpevDy.png", c1: "#141414", c2: "#E11D48" },
+        { id: "ptb_photorain_4", group: "4", vi: "PHOTORAIN", en: "PHOTORAIN", img: "https://cdn.upanhlaylink.com/i/Ja1OXIR5.png", c1: "#0F0F0F", c2: "#888888" },
+        { id: "ptb_my_dearest_4", group: "4", vi: "My Dearest Cổ Điển", en: "My Dearest Vintage", img: "https://cdn.upanhlaylink.com/i/OddNPtGR.png", c1: "#4A3525", c2: "#D9C3A9" },
+        { id: "ptb_gold_baroque_4", group: "4", vi: "Khung Vàng Hoa Ly", en: "Gold Baroque Lily", img: "https://cdn.upanhlaylink.com/i/0e118WbY.png", c1: "#8C6226", c2: "#E8D09E" },
+        { id: "ptb_hoa_do_4", group: "4", vi: "Hoa Đỏ Viền Vàng", en: "Red Hibiscus Gold", img: "https://cdn.upanhlaylink.com/i/mowUksXb.png", c1: "#7F111A", c2: "#E8C798" },
         { id: "ptb_game_4", group: "4", vi: "Game Night", en: "Game Night", img: "https://cdn.upanhlaylink.com/i/mqGh4fWZ.png", c1: "#FF6FA5", c2: "#FFD1E3" },
         { id: "ptb_len_4", group: "4", vi: "Len Vintage", en: "Vintage Knit", img: "https://cdn.upanhlaylink.com/i/nu0CzkTj.png", c1: "#8B1E24", c2: "#E6D5C3" },
         { id: "ptb_coast_4", group: "4", vi: "Coast Biển Xanh", en: "Coast Blue", img: "https://cdn.upanhlaylink.com/i/dTFfTQ7t.png", c1: "#1D6FA5", c2: "#B3DCF5" },
 
-        // Nhóm 2 ảnh
+        // Nhóm 2 ảnh (6 khung)
+        { id: "ptb_hoa_tim_2", group: "2", vi: "Hoa Tím Len Kem", en: "Purple Hibiscus", img: "https://cdn.upanhlaylink.com/i/RfxPZGKm.png", c1: "#581C87", c2: "#D8B4FE" },
+        { id: "ptb_my_dearest_2", group: "2", vi: "My Dearest Đôi", en: "My Dearest Duo", img: "https://cdn.upanhlaylink.com/i/2nSC7Nhh.png", c1: "#4A3525", c2: "#D9C3A9" },
         { id: "ptb_snoopy_2", group: "2", vi: "Snoopy Lãng Mạn", en: "Snoopy", img: "https://cdn.upanhlaylink.com/i/aza54vjy.png", c1: "#82B9DC", c2: "#DDEFFC" },
         { id: "ptb_snoopy_ren_2", group: "2", vi: "Snoopy Ren", en: "Snoopy Lace", img: "https://cdn.upanhlaylink.com/i/5zH5GMH6.png", c1: "#4A3222", c2: "#EADBC8" },
         { id: "ptb_coast_tulip_2", group: "2", vi: "Coast Tulip Đôi", en: "Coast Tulip", img: "https://cdn.upanhlaylink.com/i/OFXwTqYU.png", c1: "#2B5B84", c2: "#C7E0F4" },
         { id: "ptb_hoa_do_2", group: "2", vi: "Hoa Đỏ Len Kem", en: "Red Hibiscus", img: "https://cdn.upanhlaylink.com/i/Abl4GUfD.png", c1: "#7A121C", c2: "#F2DFD3" },
 
-        // Nhóm 1 ảnh (Một Mình Vẫn Oke <3)
+        // Nhóm 1 ảnh (Một Mình Vẫn Oke <3 - 4 khung)
+        { id: "ptb_now_playing_1", group: "1", vi: "Now Playing Hoa Cúc", en: "Now Playing Daisy", img: "https://cdn.upanhlaylink.com/i/gG1vmeMW.png", c1: "#5C7352", c2: "#C7D6BE" },
+        { id: "ptb_ren_cham_bi_1", group: "1", vi: "Ren Chấm Bi Hoa Ly", en: "Polka Lace Lily", img: "https://cdn.upanhlaylink.com/i/mb1BL7Zt.png", c1: "#3D2618", c2: "#E8DDD0" },
         { id: "ptb_kodak_1", group: "1", vi: "Kodak Mix Tape", en: "Kodak Mix Tape", img: "https://cdn.upanhlaylink.com/i/MV55wUOQ.png", c1: "#2A2A2A", c2: "#D8CBB8" },
         { id: "ptb_rain_1", group: "1", vi: "Rain", en: "Rain", img: "https://cdn.upanhlaylink.com/i/4wtpsnuh.png", c1: "#1E293B", c2: "#94A3B8" },
 
@@ -1019,9 +1032,20 @@ if (obj === null || typeof obj !== "object") {
         if (cfgM.picker_filters.indexOf(m.id) < 0) cfgM.picker_filters.unshift(m.id);
       });
 
-      var ids4 = ["ptb_game_4", "ptb_len_4", "ptb_coast_4"];
-      var ids2 = ["ptb_snoopy_2", "ptb_snoopy_ren_2", "ptb_coast_tulip_2", "ptb_hoa_do_2"];
-      var ids1 = ["ptb_kodak_1", "ptb_rain_1"];
+      var ids4 = [
+        "ptb_ll_2210_4", "ptb_genic_4", "ptb_neo_photo_4",
+        "ptb_memory_shop_4", "ptb_camera_rec_4", "ptb_photorain_4",
+        "ptb_my_dearest_4", "ptb_gold_baroque_4", "ptb_hoa_do_4",
+        "ptb_game_4", "ptb_len_4", "ptb_coast_4"
+      ];
+      var ids2 = [
+        "ptb_hoa_tim_2", "ptb_my_dearest_2",
+        "ptb_snoopy_2", "ptb_snoopy_ren_2", "ptb_coast_tulip_2", "ptb_hoa_do_2"
+      ];
+      var ids1 = [
+        "ptb_now_playing_1", "ptb_ren_cham_bi_1",
+        "ptb_kodak_1", "ptb_rain_1"
+      ];
       var idsCmt = [
         "cmt_siuu", "cmt_phai_luon_tu_te", "cmt_chi_can_mot_vet_xuoc",
         "cmt_sontung", "cmt_locket", "cmt_binh_luan_minh_tue",
