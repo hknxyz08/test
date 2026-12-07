@@ -1,15 +1,33 @@
 var KEY_LAST = "pb_namkhanh_last";
 var KEY_SESSION = "pb_namkhanh_session";
 var MULTI = {
+  // Nhóm 4 ảnh (12 khung)
   ptb_game_4: 4,
   ptb_len_4: 4,
   ptb_coast_4: 4,
+  ptb_ll_2210_4: 4,
+  ptb_genic_4: 4,
+  ptb_neo_photo_4: 4,
+  ptb_memory_shop_4: 4,
+  ptb_camera_rec_4: 4,
+  ptb_photorain_4: 4,
+  ptb_my_dearest_4: 4,
+  ptb_gold_baroque_4: 4,
+  ptb_hoa_do_4: 4,
+
+  // Nhóm 2 ảnh (6 khung)
   ptb_snoopy_2: 2,
   ptb_snoopy_ren_2: 2,
   ptb_coast_tulip_2: 2,
   ptb_hoa_do_2: 2,
+  ptb_hoa_tim_2: 2,
+  ptb_my_dearest_2: 2,
+
+  // Nhóm 1 ảnh (4 khung)
   ptb_kodak_1: 1,
-  ptb_rain_1: 1
+  ptb_rain_1: 1,
+  ptb_now_playing_1: 1,
+  ptb_ren_cham_bi_1: 1
 };
 var RESET_MS = 180000;
 
