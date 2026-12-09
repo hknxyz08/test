@@ -23,7 +23,10 @@ var MULTI = {
   ptb_hoa_tim_2: 2,
   ptb_my_dearest_2: 2,
 
-  // Nhóm 1 ảnh (4 khung)
+  // Nhóm 1 ảnh (7 khung)
+  ptb_star_polaroid_1: 1,
+  ptb_stars_1: 1,
+  ptb_snow_stars_1: 1,
   ptb_kodak_1: 1,
   ptb_rain_1: 1,
   ptb_now_playing_1: 1,
