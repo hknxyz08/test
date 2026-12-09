@@ -930,7 +930,7 @@ if (obj === null || typeof obj !== "object") {
       obj.entries.camera = JSON.stringify(cam);
     } catch (e) {}
 
-    // 9. Nạp 22 khung tự thiết kế (4 ảnh, 2 ảnh, 1 ảnh) + 13 khung Cư Dân Mạng Nói Gì
+    // 9. Nạp 25 khung tự thiết kế (4 ảnh, 2 ảnh, 1 ảnh) + 13 khung Cư Dân Mạng Nói Gì
     try {
       var CMT_BASE = "https://raw.githubusercontent.com/camt39/LocketGold/main/images";
       var MY_FRAMES = [
@@ -956,7 +956,10 @@ if (obj === null || typeof obj !== "object") {
         { id: "ptb_coast_tulip_2", group: "2", vi: "Coast Tulip Đôi", en: "Coast Tulip", img: "https://cdn.upanhlaylink.com/i/OFXwTqYU.png", c1: "#2B5B84", c2: "#C7E0F4" },
         { id: "ptb_hoa_do_2", group: "2", vi: "Hoa Đỏ Len Kem", en: "Red Hibiscus", img: "https://cdn.upanhlaylink.com/i/Abl4GUfD.png", c1: "#7A121C", c2: "#F2DFD3" },
 
-        // Nhóm 1 ảnh (Một Mình Vẫn Oke <3 - 4 khung)
+        // Nhóm 1 ảnh (Một Mình Vẫn Oke <3 - 7 khung)
+        { id: "ptb_star_polaroid_1", group: "1", vi: "Polaroid Nền Sao", en: "Star Polaroid", img: "https://cdn.upanhlaylink.com/i/iseof63z.png", c1: "#27272A", c2: "#A1A1AA" },
+        { id: "ptb_stars_1", group: "1", vi: "Sao Vẽ Tay", en: "Doodle Stars", img: "https://cdn.upanhlaylink.com/i/ITjh7dMI.png", c1: "#3F3F46", c2: "#D4D4D8" },
+        { id: "ptb_snow_stars_1", group: "1", vi: "Tuyết & Sao", en: "Snow & Stars", img: "https://cdn.upanhlaylink.com/i/CgH87PIR.png", c1: "#18181B", c2: "#94A3B8" },
         { id: "ptb_now_playing_1", group: "1", vi: "Now Playing Hoa Cúc", en: "Now Playing Daisy", img: "https://cdn.upanhlaylink.com/i/gG1vmeMW.png", c1: "#5C7352", c2: "#C7D6BE" },
         { id: "ptb_ren_cham_bi_1", group: "1", vi: "Ren Chấm Bi Hoa Ly", en: "Polka Lace Lily", img: "https://cdn.upanhlaylink.com/i/mb1BL7Zt.png", c1: "#3D2618", c2: "#E8DDD0" },
         { id: "ptb_kodak_1", group: "1", vi: "Kodak Mix Tape", en: "Kodak Mix Tape", img: "https://cdn.upanhlaylink.com/i/MV55wUOQ.png", c1: "#2A2A2A", c2: "#D8CBB8" },
@@ -1043,6 +1046,7 @@ if (obj === null || typeof obj !== "object") {
         "ptb_snoopy_2", "ptb_snoopy_ren_2", "ptb_coast_tulip_2", "ptb_hoa_do_2"
       ];
       var ids1 = [
+        "ptb_star_polaroid_1", "ptb_stars_1", "ptb_snow_stars_1",
         "ptb_now_playing_1", "ptb_ren_cham_bi_1",
         "ptb_kodak_1", "ptb_rain_1"
       ];
